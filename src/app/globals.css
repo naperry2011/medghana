@@ -1,26 +1,241 @@
 @import "tailwindcss";
 
+/* MedGhana Design System - Warm & Approachable */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary Colors - Healing Teal */
+  --color-teal: #0D7377;
+  --color-teal-deep: #095355;
+  --color-teal-light: #E8F4F4;
+
+  /* Secondary Colors */
+  --color-navy: #14213D;
+  --color-gold: #D4A853;
+
+  /* Warm Palette (NEW) */
+  --color-cream: #FDF8F3;
+  --color-peach: #FEF6EE;
+  --color-orange-soft: #F4A261;
+  --color-orange-light: #F9DCC4;
+  --color-coral: #E76F51;
+
+  /* Warm Tints */
+  --color-warm-white: #FFFBF7;
+  --color-warm-border: #FDE8D7;
+
+  /* Functional Colors - Warmer */
+  --color-emergency: #E63946;
+  --color-emergency-dark: #C1121F;
+  --color-success: #2D8A39;
+  --color-warning: #F4A261;
+
+  /* Neutrals */
+  --color-white: #FFFFFF;
+  --color-gray-50: #FAF9F7;
+  --color-gray-100: #F3F2EF;
+  --color-gray-200: #E8E6E1;
+  --color-gray-300: #D1CFC9;
+  --color-gray-400: #9CA3AF;
+  --color-gray-500: #6B7280;
+  --color-gray-600: #4B5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1F2937;
+  --color-gray-900: #111827;
+
+  /* Shadows - Warm tinted */
+  --shadow-warm-sm: 0 2px 8px rgba(244, 162, 97, 0.08);
+  --shadow-warm: 0 4px 20px rgba(244, 162, 97, 0.12);
+  --shadow-warm-lg: 0 8px 30px rgba(244, 162, 97, 0.15);
+
+  /* App colors */
+  --background: var(--color-cream);
+  --foreground: var(--color-gray-900);
 }
 
 @theme inline {
+  /* Colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* Primary - Healing Teal */
+  --color-primary: var(--color-teal);
+  --color-primary-deep: var(--color-teal-deep);
+  --color-primary-light: var(--color-teal-light);
+
+  /* Secondary */
+  --color-secondary: var(--color-navy);
+  --color-accent: var(--color-orange-soft);
+  --color-surface: var(--color-peach);
+
+  /* Warm Colors */
+  --color-cream: var(--color-cream);
+  --color-peach: var(--color-peach);
+  --color-warm-white: var(--color-warm-white);
+  --color-warm-border: var(--color-warm-border);
+  --color-orange-soft: var(--color-orange-soft);
+  --color-orange-light: var(--color-orange-light);
+  --color-coral: var(--color-coral);
+
+  /* Functional */
+  --color-emergency: var(--color-emergency);
+  --color-emergency-dark: var(--color-emergency-dark);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+
+  /* Grays */
+  --color-gray-50: var(--color-gray-50);
+  --color-gray-100: var(--color-gray-100);
+  --color-gray-200: var(--color-gray-200);
+  --color-gray-300: var(--color-gray-300);
+  --color-gray-400: var(--color-gray-400);
+  --color-gray-500: var(--color-gray-500);
+  --color-gray-600: var(--color-gray-600);
+  --color-gray-700: var(--color-gray-700);
+  --color-gray-800: var(--color-gray-800);
+  --color-gray-900: var(--color-gray-900);
+
+  /* Typography - Fonts */
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Breakpoints */
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Custom utility classes */
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-heading);
   }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Warm shadows */
+  .shadow-warm-sm {
+    box-shadow: var(--shadow-warm-sm);
+  }
+
+  .shadow-warm {
+    box-shadow: var(--shadow-warm);
+  }
+
+  .shadow-warm-lg {
+    box-shadow: var(--shadow-warm-lg);
+  }
+
+  /* Gradient backgrounds */
+  .bg-gradient-warm {
+    background: linear-gradient(135deg, var(--color-cream) 0%, var(--color-peach) 100%);
+  }
+
+  .bg-gradient-teal {
+    background: linear-gradient(135deg, var(--color-teal) 0%, var(--color-teal-deep) 100%);
+  }
+
+  .bg-gradient-emergency {
+    background: linear-gradient(135deg, var(--color-emergency) 0%, var(--color-emergency-dark) 100%);
+  }
+
+  /* Decorative blob utility */
+  .blob {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+
+  .blob-2 {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Emergency pulsing animation - softer */
+@keyframes pulse-emergency {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.4);
+  }
+  50% {
+    opacity: 0.9;
+    box-shadow: 0 0 0 8px rgba(230, 57, 70, 0);
+  }
+}
+
+.animate-pulse-emergency {
+  animation: pulse-emergency 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Soft float animation for decorative elements */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+/* Touch target sizing */
+.touch-target {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.touch-target-emergency {
+  min-height: 56px;
+  min-width: 56px;
+}
+
+/* Card warm styling */
+.card-warm {
+  background: var(--color-white);
+  border: 1px solid var(--color-warm-border);
+  box-shadow: var(--shadow-warm);
+  border-radius: 16px;
+}
+
+.card-warm:hover {
+  box-shadow: var(--shadow-warm-lg);
+}
+
+/* Section backgrounds for visual rhythm */
+.section-cream {
+  background: var(--color-cream);
+}
+
+.section-white {
+  background: var(--color-white);
+}
+
+.section-peach {
+  background: var(--color-peach);
 }
